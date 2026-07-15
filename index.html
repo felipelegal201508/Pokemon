@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 Curiosidades Pokémon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f0f0;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        
+        /* Fundo com Pokébolas detalhadas */
+        .pokeball-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .pokeball {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(to bottom, #ff0000 45%, #333 45%, #333 55%, #ffffff 55%);
+            border: 2px solid #333;
+            border-radius: 50%;
+            animation: fall linear infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pokeball::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: white;
+            border: 2px solid #333;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-50px) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.4; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        header {
+            background-color: #ffcb05;
+            color: #3d7dca;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 5px solid #3d7dca;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 180px;
+        }
+
+        .curiosidade {
+            border-left: 5px solid #ffcb05;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #fffbe6;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .curiosidade h2 {
+            margin-top: 0;
+            color: #2a75bb;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        /* Pikachu e Pokébola Pixelada */
+        .special-ball-wrapper {
+            position: fixed;
+            bottom: 50px;
+            right: 50px;
+            z-index: 100;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .pikachu-sprite {
+            width: 140px;
+            height: auto;
+            position: absolute;
+            bottom: 0; 
+            opacity: 0;
+            transform: scale(0.1);
+            pointer-events: none;
+            image-rendering: pixelated;
+            z-index: 5;
+        }
+
+        .dialog-box {
+            position: absolute;
+            bottom: 160px;
+            right: 0;
+            width: 320px;
+            background: white;
+            border: 4px solid #333;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+            box-shadow: 5px 5px 0px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        .dialog-text {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 10px;
+            line-height: 1.8;
+            color: #333;
+            margin: 0;
+        }
+
+        @keyframes jumpLeft {
+            0% { transform: translate(0, 0) scale(0.1); opacity: 0; }
+            30% { transform: translate(-80px, -120px) scale(1.3); opacity: 1; }
+            100% { transform: translate(-200px, 0px) scale(1.3); opacity: 1; }
+        }
+
+        @keyframes returnRed {
+            0% { 
+                transform: translate(-200px, 0px) scale(1.3); 
+                opacity: 1;
+                filter: brightness(0) saturate(100%) invert(11%) sepia(94%) saturate(7471%) hue-rotate(358deg) brightness(94%) contrast(116%);
+            }
+            100% { 
+                transform: translate(0, 0) scale(0.1); 
+                opacity: 0;
+                filter: brightness(0) saturate(100%) invert(11%) sepia(94%) saturate(7471%) hue-rotate(358deg) brightness(94%) contrast(116%);
+            }
+        }
+
+        .pikachu-sprite.jumping { animation: jumpLeft 0.7s forwards cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .pikachu-sprite.returning { animation: returnRed 0.5s forwards ease-in; }
+
+        .pixel-pokeball {
+            width: 90px;
+            height: 90px;
+            background-image: url('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            image-rendering: pixelated;
+            z-index: 4;
+        }
+
+        .pixel-pokeball.active { filter: drop-shadow(0 0 20px #ff0000) brightness(1.2); }
+
+        footer { text-align: center; padding: 20px; color: #666; }
+    </style>
+</head>
+<body>
+
+<div class="pokeball-container" id="pokeballs"></div>
+
+<header>
+    <h1>⚡ 10 Curiosidades de Pokémon</h1>
+    <p>Você vai amar essas curiosidades!</p>
+</header>
+
+<div class="container">
+    <div class="curiosidade">
+        <h2>1. O nome do Pikachu</h2>
+        <p>Pika-pika é a onomatopeia japonesa para faíscas elétricas, e Chu-chu é o som que os ratos fazem por lá! (Pika-chu!)</p>
+    </div>
+    <div class="curiosidade">
+        <h2>2. Rhydon foi o primeiro</h2>
+        <p>Bulbasaur é o 01, mas o Rhydon foi o primeiro Pokémon a ser desenhado e criado!</p>
+    </div>
+    <div class="curiosidade">
+        <h2>3. O segredo do Poliwag</h2>
+        <p>Aquela espiral na barriga dele não é só um desenho; ela foi inspirada nas entranhas visíveis de girinos reais!</p>
+    </div>
+    <div class="curiosidade">
+        <h2>4. Ditto e Mew</h2>
+        <p>Muitos acreditam que o Ditto é uma tentativa falha de clonar o Mew, já que eles têm a mesma cor, o mesmo peso e são os únicos que aprendem "Transform"!</p>
+    </div>
+    <div class="curiosidade">
+        <h2>5. O recorde de Spinda</h2>
+        <p>Existem mais de 4 bilhões de variações de manchas para o Spinda. É quase impossível encontrar dois iguais!</p>
+    </div>
+    <div class="curiosidade">
+        <h2>6. Arcanine seria Lendário</h2>
+        <p>Originalmente, o Arcanine faria parte do trio lendário junto com Articuno e Zapdos, mas decidiram substituí-lo pelo Moltres.</p>
+    </div>
+    <div class="curiosidade">
+        <h2>7. Munna em Kanto</h2>
+        <p>No primeiro jogo (Geração 1), uma NPC menciona um Pokémon rosa com flores. Isso foi 10 anos antes da Munna ser lançada!</p>
+    </div>
+    <div class="curiosidade">
+        <h2>8. A força de Machamp</h2>
+        <p>Um Machamp pode desferir 500 socos por segundo e mover montanhas com apenas um braço! Isso é muita força!</p>
+    </div>
+    <div class="curiosidade">
+        <h2>9. O som de Krabby</h2>
+        <p>No anime, o som que o Krabby faz ("Kooki-kooki") é baseado na palavra japonesa para "caranguejo".</p>
+    </div>
+    <div class="curiosidade">
+        <h2>10. Pikachu na moeda</h2>
+        <p>Sabia que o pikachu já apareceu em moedas de verdade? Em 2001, a ilha de Niue lançou moedas de um dólar com a imagem do pikachu!</p>
+    </div>
+</div>
+
+<div class="special-ball-wrapper" onclick="pikaSequence()">
+    <div class="dialog-box" id="dialog">
+        <p class="dialog-text">Pika-pika pikachu! (Tradução: Que curiosidades legais!)</p>
+    </div>
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="Pikachu" class="pikachu-sprite" id="pika">
+    <div class="pixel-pokeball" id="ball"></div>
+</div>
+
+<script>
+    function createPokeball() {
+        const container = document.getElementById('pokeballs');
+        const pokeball = document.createElement('div');
+        pokeball.classList.add('pokeball');
+        pokeball.style.left = Math.random() * window.innerWidth + 'px';
+        pokeball.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        container.appendChild(pokeball);
+        setTimeout(() => { pokeball.remove(); }, 5000);
+    }
+    setInterval(createPokeball, 600);
+
+    let isRunning = false;
+    const pikaSfx = new Audio('https://www.myinstants.com/media/sounds/pikachu_1.mp3');
+
+    function pikaSequence() {
+        if (isRunning) return;
+        isRunning = true;
+
+        const pika = document.getElementById('pika');
+        const ball = document.getElementById('ball');
+        const dialog = document.getElementById('dialog');
+
+        pika.classList.remove('returning');
+        pika.classList.add('jumping');
+        ball.classList.add('active');
+
+        setTimeout(() => {
+            dialog.style.display = 'block';
+            pikaSfx.currentTime = 0;
+            pikaSfx.play();
+            
+            setTimeout(() => {
+                dialog.style.display = 'none';
+                pikaSfx.pause();
+                pikaSfx.currentTime = 0;
+
+                pika.classList.remove('jumping');
+                pika.classList.add('returning');
+                
+                setTimeout(() => {
+                    ball.classList.remove('active');
+                    isRunning = false;
+                }, 500);
+            }, 2500); 
+        }, 700);
+    }
+</script>
+</body>
+</html>
